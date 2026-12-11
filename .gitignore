@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.p12
+*.jks
+*.keystore
+password.txt
+key/
