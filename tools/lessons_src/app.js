@@ -16,8 +16,8 @@ function goPage(p) { if (embed) parent.postMessage({ mb: 'go', p }, '*'); else t
 function closeAll() { if (embed) parent.postMessage({ mb: 'close' }, '*'); else go('#/'); }
 const setHead = (t, s) => { $('#hT').firstChild.nodeValue = t; $('#hS').textContent = s || ''; };
 const pgBtn = (p, t) => `<button class="pgb" data-go="${p}">📖 ${t || 'صفحة ' + AR(p)}</button>`;
-const secIcon = { 'التوحيد': '🕋', 'الفقه والسلوك': '🌙', 'مقرر القرآن الكريم': '📗' };
-const secCol = { 'التوحيد': '#0f8a6a', 'الفقه والسلوك': '#d9701a', 'مقرر القرآن الكريم': '#1d6fb8' };
+const secIcon = { 'التوحيد': '🕋', 'الفقه والسلوك': '🌙', 'مقرر القرآن الكريم': '📗', 'الحديث والسيرة': '📜', 'الفقه': '🌙' };
+const secCol = { 'التوحيد': '#0f8a6a', 'الفقه والسلوك': '#d9701a', 'مقرر القرآن الكريم': '#1d6fb8', 'الحديث والسيرة': '#7a3fb0', 'الفقه': '#d9701a' };
 
 /* ───── الفهرس ───── */
 function home() {

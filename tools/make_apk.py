@@ -3,7 +3,7 @@
 القالب tools/apk_base.apk (غلاف WebView بلا أصول)؛ تُستبدل الحزمة sa.ism7.book بـ sa.islN.book والاسم والأصول. المفتاح لا يُحفظ في المستودع."""
 import sys, os, re, struct, zipfile, hashlib, zlib, subprocess, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LABEL = {1: 'إسلامية ١ ابتدائي', 2: 'إسلامية ٢ ابتدائي', 3: 'إسلامية ٣ ابتدائي'}
+LABEL = {1: 'إسلامية ١ ابتدائي', 2: 'إسلامية ٢ ابتدائي', 3: 'إسلامية ٣ ابتدائي', 4: 'إسلامية ٤ ابتدائي', 5: 'إسلامية ٥ ابتدائي', 6: 'إسلامية ٦ ابتدائي'}
 def patch_dex(d, n):
     d = bytearray(d.replace(b'ism7', f'isl{n}'.encode()))
     d[12:32] = hashlib.sha1(bytes(d[32:])).digest(); struct.pack_into('<I', d, 8, zlib.adler32(bytes(d[12:])) & 0xffffffff); return bytes(d)

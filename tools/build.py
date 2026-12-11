@@ -6,9 +6,9 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, 'tools'); SH = os.path.join(T, 'shell'); LS = os.path.join(T, 'lessons_src')
 SRC = '/home/claude/src'
-PDF = {1: 'اسلامية_أولى_الفصل_الأول.pdf', 2: 'اسلامية_ثاني_الفصل_الأول.pdf', 3: 'اسلامية_ثالث_الفصل_الأول.pdf'}
-ORD = {1: 'الأول', 2: 'الثاني', 3: 'الثالث'}
-COL = {'التوحيد': '#0f8a6a', 'الفقه والسلوك': '#d9701a', 'مقرر القرآن الكريم': '#1d6fb8'}
+PDF = {1: 'اسلامية_أولى_الفصل_الأول.pdf', 2: 'اسلامية_ثاني_الفصل_الأول.pdf', 3: 'اسلامية_ثالث_الفصل_الأول.pdf', 4: 'g4full.pdf', 5: 'g5full.pdf', 6: 'g6full.pdf'}
+ORD = {1: 'الأول', 2: 'الثاني', 3: 'الثالث', 4: 'الرابع', 5: 'الخامس', 6: 'السادس'}
+COL = {'التوحيد': '#0f8a6a', 'الفقه والسلوك': '#d9701a', 'مقرر القرآن الكريم': '#1d6fb8', 'الحديث والسيرة': '#7a3fb0', 'الفقه': '#d9701a'}
 
 def load(n):
     sp = importlib.util.spec_from_file_location(f'g{n}', os.path.join(T, 'content', f'g{n}.py')); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
@@ -86,4 +86,4 @@ def build(n):
     print(f'grade{n}: pages={pages} lessons={len(LZ)} crops={sum(len(l["txt"]) for l in LD)} precache={len(pre)}')
 
 if __name__ == '__main__':
-    for a in sys.argv[1:] or ['1', '2', '3']: build(int(a))
+    for a in sys.argv[1:] or ['1', '2', '3', '4', '5', '6']: build(int(a))
