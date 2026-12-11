@@ -8,7 +8,7 @@ def css_inline(d, css):
     return re.sub(r'url\(([^)]+\.woff2)\)', lambda m: 'url(' + b64(os.path.join(d, 'fonts' if 'lessons' not in d else 'fonts', m.group(1).strip('\'"')), 'font/woff2') + ')', s)
 def strip_exports(s): return re.sub(r'^export\s+', '', s, flags=re.M)
 def build(n):
-    G = os.path.join(ROOT, f'grade{n}'); out = os.path.join(ROOT, 'download', f'islamic{n}-s1.html'); os.makedirs(os.path.dirname(out), exist_ok=True)
+    t = str(n); s2 = t.endswith('s2'); G = os.path.join(ROOT, f'grade{t[0]}-s2' if s2 else f'grade{n}'); out = os.path.join(ROOT, 'download', f'islamic{t[0]}-s2.html' if s2 else f'islamic{n}-s1.html'); os.makedirs(os.path.dirname(out), exist_ok=True)
     rd = lambda p: open(os.path.join(G, p), encoding='utf-8').read()
     # حزمة JS
     data = strip_exports(rd('js/data.js')); lesson = strip_exports(rd('js/lesson.js')); prac = strip_exports(rd('js/practice.js'))
@@ -39,4 +39,4 @@ def build(n):
     assert 'src="js/' not in H, 'بقيت سكربتات خارجية'
     open(out, 'w', encoding='utf-8').write(H); print(out, round(os.path.getsize(out) / 1e6, 1), 'MB')
 if __name__ == '__main__':
-    for a in sys.argv[1:] or ['1', '2', '3']: build(int(a))
+    for a in sys.argv[1:] or ['1', '2', '3']: build(a if 's' in a else int(a))

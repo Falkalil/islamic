@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدراسات الإسلامية — دروس تفاعلية</title>
+<meta name="theme-color" content="#0f6b52">
+<link rel="stylesheet" href="fonts/tajawal.css">
+<style>
+:root{--g:#0f6b52;--g2:#e3f4ec;--ink:#1d2a26;--bg:#f7f3ea;--card:#fff;--line:#e4dccb;--or:#e07a1f;--bl:#1d6fb8;--rd:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Tajawal,sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.8;padding-bottom:70px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#17936f,#0b4f3d);color:#fff;padding:8px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 10px #0003}
+header h1{margin:0;font-size:19px;line-height:1.35;flex:1;min-width:0}
+header h1 small{display:block;font-size:13px;font-weight:500;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{border:0;border-radius:14px;background:#ffffff2e;color:#fff;font:inherit;font-weight:800;font-size:16px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+main{max-width:860px;margin:auto;padding:12px}
+.card{background:var(--card);border-radius:20px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 8px #3a2a1012}
+.btn{border:0;border-radius:16px;min-height:52px;padding:8px 20px;font:inherit;font-weight:800;font-size:19px;background:var(--g);color:#fff;cursor:pointer;box-shadow:0 4px 0 #07392b}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #07392b}
+.btn.s{background:#fff;color:var(--g);border:2px solid #b5dccb;box-shadow:none}
+.btn.sm{min-height:44px;font-size:16px;padding:4px 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.row.c{justify-content:center}
+.tabs{display:flex;gap:6px;position:sticky;top:60px;z-index:15;background:var(--bg);padding:8px 0}
+.tabs button{flex:1;min-height:54px;border:0;border-radius:16px;background:#fff;color:var(--g);font:inherit;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 2px 6px #0001}
+.tabs button.on{background:var(--g);color:#fff}
+.sec{margin:16px 0 6px;font-size:22px;font-weight:800;color:var(--g)}
+.unit{margin:10px 0 4px;font-size:17px;font-weight:700;color:#7a6a45}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.lbtn{display:flex;align-items:center;gap:10px;text-align:right;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;font:inherit;font-weight:700;font-size:18px;line-height:1.5;cursor:pointer;min-height:64px;color:var(--ink)}
+.lbtn i{font-style:normal;font-size:26px}.lbtn small{display:block;font-weight:500;color:#7b7260;font-size:14px}
+.lbtn.o{background:#fbf6e8}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.hcard{border:0;border-radius:20px;padding:14px 8px;color:#fff;font:inherit;font-weight:800;font-size:19px;min-height:104px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 5px 0 #0003}
+.hcard span{font-size:36px;line-height:1.1}
+.pt{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 6px #0001;font-size:21px;line-height:1.9}
+.pt b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;text-align:center;line-height:34px;font-size:18px;margin-top:6px}
+.tx{background:#fffdf5;border:2px solid #e8d9a8;border-radius:20px;padding:10px;margin-bottom:12px}
+.tx .tag{display:inline-block;background:#f3e2a6;color:#6a4b00;border-radius:12px;padding:0 12px;font-weight:800;font-size:16px}
+.tx .cap{font-size:16px;color:#5a4d2a;margin:4px 0 8px;font-weight:700}
+.tx img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;border:1px solid #eee0b8;cursor:zoom-in}
+.pgb{border:1px solid #e0c8a0;background:#fff8ea;border-radius:14px;padding:4px 12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;color:#8a4a10;min-height:40px}
+.q{font-size:23px;font-weight:800;line-height:1.7;margin:6px 0 12px}
+.opts{display:grid;gap:10px}
+.opts button,.tfb button{border:3px solid #d8e6df;background:#fff;border-radius:18px;min-height:60px;font:inherit;font-weight:700;font-size:20px;padding:6px 14px;text-align:center;cursor:pointer;color:var(--ink)}
+.opts button.ok,.tfb button.ok,.mt button.ok{background:#d6f3e3;border-color:#2aa66a;color:#0a5a35}
+.opts button.no,.tfb button.no{background:#fde0dd;border-color:#d9534f;color:#8b1e18;animation:shk .35s}
+@keyframes shk{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tfb button{font-size:40px;min-height:90px}
+.msg{min-height:34px;text-align:center;font-weight:800;font-size:21px;margin:8px 0}
+.prog{height:10px;border-radius:6px;background:#e5ddc9;overflow:hidden;margin-bottom:10px}.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt button{border:3px solid #d8e6df;background:#fff;border-radius:16px;min-height:62px;font:inherit;font-weight:700;font-size:18px;padding:6px 10px;cursor:pointer;color:var(--ink);line-height:1.5}
+.mt button.sel{border-color:var(--or);background:#fff1de}.mt button[disabled]{opacity:.85}
+.ord{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ord button{border:3px solid #d8e6df;background:#fff;border-radius:16px;min-height:56px;font:inherit;font-weight:700;font-size:19px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.slots{display:grid;gap:8px;margin:10px 0}.slot{min-height:54px;border:3px dashed #c9bfa5;border-radius:16px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;background:#fff}
+.slot b{flex:none;width:32px;height:32px;border-radius:50%;background:#ddd;text-align:center;line-height:32px;font-size:17px}.slot.f{border-style:solid;border-color:#2aa66a;background:#e7f7ee}
+.mem{font-family:AmiriQuran,Tajawal,serif;font-size:30px;line-height:2.4;text-align:center;padding:6px}
+.gap{display:inline-block;min-width:54px;border:0;border-bottom:4px dashed var(--or);background:#fff1de;border-radius:10px;color:transparent;font:inherit;cursor:pointer;padding:0 6px;margin:0 2px}
+.gap.sh{color:var(--g);border-bottom-style:solid;border-color:#2aa66a;background:#e7f7ee}
+.chat{display:flex;flex-direction:column;gap:8px;margin:8px 0;min-height:80px}
+.bub{max-width:92%;padding:10px 14px;border-radius:18px;font-size:19px;line-height:1.8}
+.bub.u{align-self:flex-start;background:#d9ecff}.bub.b{align-self:flex-end;background:#fff;border:2px solid #cfe6da}
+.bub small{display:block;color:#6a6455;font-size:14px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:2px solid #b5dccb;background:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;color:var(--g);min-height:44px;text-align:right}
+.askin{display:flex;gap:8px;margin-top:10px}.askin input{flex:1;min-height:52px;border:3px solid #d8e6df;border-radius:16px;padding:0 14px;font:inherit;font-size:19px;min-width:0}
+.ttabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.ttabs button{flex:none;border:0;border-radius:14px;background:#fff;min-height:48px;padding:0 14px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;color:var(--g)}.ttabs button.on{background:var(--g);color:#fff}
+.wwrap{position:relative;max-width:420px;margin:0 auto}.wwrap canvas{width:100%;height:auto;display:block}
+.wptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:38px;color:#c0392b;z-index:2;line-height:1}
+.wspin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:0;background:#fff;color:var(--rd);font:inherit;font-weight:900;font-size:22px;box-shadow:0 4px 12px #0004;cursor:pointer}
+.winner{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.winner>div{background:#fff;border-radius:24px;padding:24px;text-align:center;max-width:420px;width:100%}.winner b{display:block;font-size:34px;color:var(--g);margin:8px 0 16px}
+.pkcard{font-size:38px;font-weight:900;text-align:center;background:#fff;border-radius:20px;padding:24px 10px;min-height:120px;color:var(--g)}
+.pill{display:inline-block;background:#e4f4ec;border-radius:12px;padding:0 10px;margin:2px;font-size:15px}
+.grps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.grp{background:#fff;border-radius:16px;padding:8px 10px;border-top:6px solid var(--c)}.grp b{display:block;margin-bottom:4px}.grp span{display:block;font-size:16px}
+.tmd{font-size:64px;font-weight:900;text-align:center;color:var(--g)}.tmd.low{color:var(--rd)}
+select,textarea,input[type=number]{font:inherit;font-size:18px;border:2px solid #d8e6df;border-radius:12px;padding:4px 8px}
+textarea{width:100%}
+.done{text-align:center;padding:14px}.done .big2{font-size:64px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222d;color:#fff;border-radius:16px;padding:8px 18px;font-size:17px;opacity:0;pointer-events:none;transition:.25s;z-index:60}#toast.show{opacity:1}
+#zoomI{position:fixed;inset:0;background:#000d;z-index:70;display:none;align-items:center;justify-content:center;padding:8px;overflow:auto}#zoomI.on{display:flex}#zoomI img{max-width:100%;max-height:100%;background:#fff;border-radius:10px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0b4f3d;color:#fff;text-align:center;font-size:14px;padding:4px 8px;z-index:19}
+.meta{color:#7b7260;font-size:15px}
+@media(max-width:520px){body{font-size:19px}.pt{font-size:20px}.q{font-size:21px}}
+</style>
+</head>
+<body>
+<header><button class="hb" id="hBack" aria-label="رجوع">➜</button><h1 id="hT">الدراسات الإسلامية<small id="hS"></small></h1><button class="hb" id="stars" aria-label="النجوم">⭐ ٠</button><button class="hb" id="hClose" aria-label="العودة إلى الكتاب">📖 الكتاب</button></header>
+<main id="main"></main>
+<div id="toast"></div><div id="zoomI"><img alt=""></div>
+<footer>تصميم: أ. فهد الشيخي</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@ export function initLessons(LESSONS, opt) {
   }
   function close() { root.classList.remove('open'); document.body.classList.remove('lsOpen'); update(page); }
   function update(cur) { page = cur;
-    const l = LESSONS.find(x => cur >= x.from && cur <= x.to);
+    const cp = (window.__toPrinted || (v => v))(cur); const l = LESSONS.find(x => cp >= x.from && cp <= x.to);
     chip.style.display = l && !root.classList.contains('open') ? 'block' : 'none';
     if (l) { chip.textContent = (l.kind === 'test' ? '📝 ابدأ: ' : '▶ ابدأ الدرسَ التفاعليّ: ') + l.short; chip.onclick = () => open(l); }
   }

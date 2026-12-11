@@ -1,5 +1,5 @@
 import { BOOK, TOC, LESSONS as LZ, toPdf, toPrinted } from './data.js';
-const LESSONS = LZ;
+const LESSONS = LZ; window.__toPrinted = toPrinted;
 import { initLessons } from './lesson.js';
 import { initPractice } from './practice.js';
 
@@ -292,7 +292,7 @@ function openModelById(id) {
 const LS = initLessons(LESSONS, { src, PW, PH, goTo: n => { if (lifted) closeModel(); setTimeout(() => goTo(toPdf(n)), lifted ? 800 : 0); }, openModel: openModelById, closeModel: () => { if (lifted) closeModel(); } });
 const PR = initPractice(LESSONS, { open: (l, t) => LS.open(l, t) });
 onPage = n => LS.update(n);
-$('#btnLesson').onclick = () => { const l = LESSONS.find(x => cur >= x.from && cur <= x.to); LS.open(l || null); };
+$('#btnLesson').onclick = () => { const l = LESSONS.find(x => toPrinted(cur) >= x.from && toPrinted(cur) <= x.to); LS.open(l || null); };
 $('#tocList').insertAdjacentHTML('afterbegin', `<div class="unit" style="background:#1a74b8">🎓 الدروسُ التفاعليّة</div><div class="ti ch" data-lesson="-1"><span>🏠 فهرسُ الدروسِ التفاعليّة</span><b></b></div>`);
 $('#tocList').addEventListener('click', e => { const it = e.target.closest('[data-lesson]'); if (!it) return; e.stopPropagation(); closeDrawers(); LS.open(+it.dataset.lesson < 0 ? null : LESSONS[+it.dataset.lesson]); }, true);
 
